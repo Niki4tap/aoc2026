@@ -1,0 +1,5 @@
+*.so
+*.c
+build/
+inputs/
+.envrc
