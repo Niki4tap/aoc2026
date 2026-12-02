@@ -5,7 +5,7 @@ from Cython.Build import cythonize
 
 from sys import argv
 
-days = [ 1 ]
+days = [ 1, 2 ]
 
 debug = "--debug" in argv
 
