@@ -27,7 +27,7 @@ def run_day(
 		p = Path(f"inputs/test-d{day}.txt")
 	else:
 		p = Path(f"inputs/d{day}.txt")
-	contents: str
+	contents: object
 
 	if not p.exists() and not test_input:
 		dl_input(day)
@@ -37,6 +37,10 @@ def run_day(
 	module = importlib.import_module(f"aoc2026.d{day}")
 
 	print(f"Day {day}:")
+	if hasattr(module, "parse"):
+		print("parsing...", end = "")
+		contents = module.parse(contents)
+		print(" done!")
 	if (part == 0 or part == 1) and hasattr(module, "part1"):
 		print_part(1, module.part1(contents))
 	if (part == 0 or part == 2) and hasattr(module, "part2"):
