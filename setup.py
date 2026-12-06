@@ -5,16 +5,15 @@ from Cython.Build import cythonize
 
 from sys import argv
 
-days = [ 1, 2, 3 ]
+days = [ 1, 2, 3, 5 ]
 
 debug = "--debug" in argv
 
 options = {
-		"wraparound": debug,
-		"boundscheck": debug,
-		"overflowcheck": debug,
-		"infer_types": True,
-		"language_level": "3str"
+	"boundscheck": debug,
+	"overflowcheck": debug,
+	"infer_types": True,
+	"language_level": "3str"
 }
 
 setup(
@@ -27,5 +26,5 @@ setup(
 	ext_modules = cythonize([
 		Extension("aoc2026.runner", ["src/runner/*.py"]),
 		*(Extension(f"aoc2026.d{n}", [f"src/d{n}/*.py"]) for n in days)
-	], compiler_directives = options)
+	], compiler_directives = options, gdb_debug = debug)
 )
